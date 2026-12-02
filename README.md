@@ -20,7 +20,7 @@ El repositorio solo contiene el código y la configuración común. Lo que depen
 | NetBeans   |       25       |
 | JDK        |       25       |
 | GlassFish  |    **8.0.5**   |
-| MySQL      | 8.x, con el esquema `signdb` |
+| MySQL      | 8.x, con el esquema `singdb` |
 
 ### 2. JDK de GlassFish
 
@@ -60,7 +60,7 @@ Para pararlo usa `stop-domain`, y para reiniciarlo `restart-domain`. Una vez arr
 La aplicación usa el recurso `jdbc/__mysql` (ver `src/conf/persistence.xml`). Con GlassFish arrancado, créalos una vez. Cambia `TU_PASSWORD` por la contraseña de tu MySQL:
 
 ```bat
-glassfish8\bin\asadmin create-jdbc-connection-pool --datasourceclassname com.mysql.cj.jdbc.MysqlDataSource --restype javax.sql.DataSource --property "User=root:Password=TU_PASSWORD:URL=jdbc\:mysql\://localhost\:3306/signdb?useSSL\=false&allowPublicKeyRetrieval\=true&serverTimezone\=UTC" mysqlPool
+glassfish8\bin\asadmin create-jdbc-connection-pool --datasourceclassname com.mysql.cj.jdbc.MysqlDataSource --restype javax.sql.DataSource --property "User=root:Password=TU_PASSWORD:URL=jdbc\:mysql\://localhost\:3306/singdb?useSSL\=false&allowPublicKeyRetrieval\=true&serverTimezone\=UTC" mysqlPool
 
 glassfish8\bin\asadmin create-jdbc-resource --connectionpoolid mysqlPool jdbc/__mysql
 
